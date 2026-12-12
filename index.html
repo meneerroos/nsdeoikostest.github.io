@@ -47,13 +47,14 @@
   .brand .wordmark { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 34px; letter-spacing: .04em; color: #1F1C4F; line-height: 1; }
   nav.menu { display: flex; align-items: center; justify-content: space-between; flex: 1; gap: 20px; }
   nav.menu a { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 15px; color: var(--navy); padding: 6px 0; border-bottom: 2px solid transparent; }
-  nav.menu a:hover, nav.menu a.active { border-color: var(--orange); }
+  nav.menu a:hover { border-color: var(--orange); }
+  nav.menu a.active { border-bottom: 3px solid var(--orange); font-weight: 600; }
   .caret { font-size: 9px; margin-left: 6px; color: var(--grey); }
   .dropdown { position: relative; }
   .pill { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .05em; text-transform: uppercase; background: var(--orange); color: var(--navy); border: 0; border-radius: 30px; padding: 10px 20px; cursor: pointer; display: inline-flex; align-items: center; }
   .pill .caret { color: var(--navy); }
-  .pill:hover, .my-oikos.open .pill { background: var(--navy); color: var(--white); }
-  .pill:hover .caret, .my-oikos.open .pill .caret { color: var(--white); }
+  .pill:hover { background: var(--navy); color: var(--white); }
+  nav.menu a.pill { border-bottom: 0; padding: 10px 22px; }
   .dd { display: none; position: absolute; top: calc(100% + 8px); left: 0; min-width: 200px; background: var(--white); border: 1px solid var(--light); border-radius: 12px; box-shadow: 0 8px 24px rgba(23,24,80,.12); padding: 8px; z-index: 40; }
   .dd-right { left: auto; right: 0; }
   .dropdown.open .dd { display: block; }
@@ -130,9 +131,7 @@
     .header-inner { gap: 16px; }
     .menu-btn { display: block; }
     nav.menu { display: none; position: absolute; top: calc(100% + 12px); left: -20px; right: -20px; background: var(--white); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 20px; border-bottom: 1px solid var(--light); }
-    .my-oikos { margin-top: 12px; }
-    .my-oikos .dd { position: static; box-shadow: none; border: 0; padding: 4px 0 0; }
-    .my-oikos .pill { width: 100%; justify-content: center; }
+    nav.menu a.pill { margin-top: 12px; justify-content: center; }
     nav.menu.open { display: flex; }
     nav.menu a { padding: 10px 0; }
     section.block { padding: 0 20px 60px; }
@@ -199,14 +198,7 @@
     <a href="#" data-soon>Projects<span class="caret">&#9660;</span></a>
     <a href="#" data-soon>Learning<span class="caret">&#9660;</span></a>
     <a href="#" data-soon>Tasks<span class="caret">&#9660;</span></a>
-    <div class="dropdown my-oikos">
-      <button class="pill dd-toggle" aria-haspopup="true" aria-expanded="false">My Oikos<span class="caret">&#9660;</span></button>
-      <div class="dd dd-right">
-        <a href="my-oikos.html#tasks">My tasks</a>
-        <a href="my-oikos.html#onboarding">My onboarding</a>
-        <a href="my-oikos.html#workspace-card">My workspace</a>
-      </div>
-    </div>
+    <a class="pill my-oikos" href="my-oikos.html">My Oikos</a>
   </nav>
 </div>
 </header>
